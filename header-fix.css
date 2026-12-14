@@ -1,0 +1,52 @@
+.page.brand{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:6px!important}
+.page.brand .logo{display:block!important;width:150px!important;height:150px!important;object-fit:contain!important;margin:0 auto!important}
+.brand-lockup{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;margin:0!important}
+.name-main{position:static!important;width:auto!important;font-size:26px!important;font-weight:900!important;text-align:center!important;margin:4px 0 0!important}
+.name-auto{position:static!important;width:auto!important;font-size:32px!important;font-weight:900!important;text-align:center!important;margin:0!important}
+.district{position:static!important;width:auto!important;font-size:23px!important;font-weight:900!important;text-align:center!important;margin:2px 0 0!important}
+.name-main{color:#D4AF37!important}
+
+/* FINAL HEADER */
+.header,.page.brand{background:#FFF4D6!important}.page.brand{gap:2px!important;padding:4px 6px!important}.page.brand .logo{width:125px!important;height:125px!important;object-fit:contain!important;margin:0 auto!important}.brand-lockup{gap:2px!important}.name-main{display:block!important;position:static!important;width:auto!important;white-space:nowrap!important;font-size:22px!important;line-height:1.1!important;font-weight:900!important;color:#D4AF37!important;text-align:center!important;margin:2px 0!important}.name-auto{display:none!important}.district{display:block!important;position:static!important;width:auto!important;white-space:nowrap!important;font-size:20px!important;line-height:1.1!important;font-weight:900!important;text-align:center!important;margin:2px 0!important}
+
+/* FINAL POLISH */
+.header,.page.brand{background:#EAF7FF!important}.page.brand .logo{transform:translateY(-5px)!important}.name-main{color:#B8860B!important}.district{color:#C69214!important}.header{margin-bottom:18px!important}
+
+/* COMPACT HEADER FIX */
+.header,.page.brand{background:#DDF7F3!important}.page.brand{padding:8px 6px 5px!important;gap:1px!important}.page.brand .logo{width:110px!important;height:110px!important;transform:none!important;margin:0 auto!important}.name-main{font-size:21px!important;line-height:1.05!important;color:#B8860B!important;margin:1px 0!important}.district{font-size:19px!important;line-height:1.05!important;color:#A87500!important;margin:1px 0 3px!important}.name-auto{display:none!important}.header{margin-bottom:0!important}
+
+/* GREEN COLOR TEST */
+.header,.page.brand{background:#0F6B4F!important}.name-main{color:#FFD700!important}.district{color:#FFFFFF!important}
+
+/* AUTO + WHATSAPP FIX */
+.name-auto{display:block!important;position:static!important;width:auto!important;font-size:24px!important;line-height:1!important;font-weight:900!important;color:#FFD700!important;text-align:center!important;margin:0!important}.action.wa{background:linear-gradient(135deg,#6A11CB,#2575FC)!important;color:#FFFFFF!important}
+
+/* SINGLE LINE BRAND NAME */
+.name-main::after{content:" ஆட்டோ"!important}.name-main{font-size:20px!important;white-space:nowrap!important;color:#FFD700!important}.name-auto{display:none!important}
+.name-main{font-size:18px!important;white-space:nowrap!important}
+
+/* TITLE WIDTH BALANCE */
+.name-main{font-size:19px!important;letter-spacing:0!important}.district{font-size:15px!important;letter-spacing:-0.5px!important}
+
+/* NO TEXT HIDE FIX */
+.header,.page.brand{padding-top:5px!important;padding-bottom:5px!important;margin-bottom:0!important;overflow:visible!important}.district{margin-bottom:5px!important}.hero{padding-top:18px!important}
+
+/* FIX HIDDEN HERO TEXT */
+.hero{padding-top:32px!important;margin-top:0!important;overflow:visible!important}.hero h1,.hero h2,.hero p{margin-top:0!important}
+
+/* SHOW ALL 3 HERO LINES */
+.hero{padding-top:42px!important;overflow:visible!important}.hero h1,.hero h2,.hero p{position:static!important;transform:none!important;clip:auto!important;overflow:visible!important}
+
+/* FULL 3 LINES VISIBLE */
+.hero{padding-top:70px!important}.hero>*:first-child{margin-top:0!important}
+.header,.page.brand{background:#178A68!important}
+
+/* COMPACT 5 STAR */
+.star{font-size:26px!important;margin:0 2px!important;line-height:1!important}.stars{margin:5px 0!important;padding:0!important}#ratingMsg{margin:5px 0!important;font-size:14px!important;line-height:1.2!important}
+
+/* COMPACT REVIEW CONTENT */
+.stars{margin:3px 0!important;padding:0!important}.star{font-size:22px!important;padding:2px 4px!important;margin:0 1px!important}#ratingMsg{display:block;margin:3px 0!important;font-size:13px!important;line-height:1.1!important}#reviewText{min-height:55px!important;height:55px!important;margin:4px 0!important;padding:6px!important}.reviewbtn{display:inline-block!important;margin-top:4px!important;padding:7px 12px!important;font-size:13px!important}
+
+/* RATE DETAIL COLOR */
+.rate p{font-size:18px!important;font-weight:700!important;color:#1565C0!important;line-height:1.45!important;margin:5px 0!important}
+.name-main.brand-en::after{content:""!important}
