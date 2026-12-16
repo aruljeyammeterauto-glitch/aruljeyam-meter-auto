@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1">
+
+<title>Arul Jeyam Driver Login</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #101725;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 390px;
+  background: #202c40;
+  padding: 28px 20px;
+  border-radius: 18px;
+  text-align: center;
+  border: 2px solid #d5ad47;
+}
+
+h2 {
+  color: #ffd66c;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 9px;
+  border: none;
+  font-size: 17px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  background: #ddb446;
+  color: #111;
+  border: none;
+  border-radius: 9px;
+  font-size: 17px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+button:disabled {
+  opacity: 0.6;
+}
+
+#otpSection {
+  display: none;
+}
+
+#message {
+  margin-top: 18px;
+  line-height: 1.5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+<h2>அருள்ஜெயம் மீட்டர் ஆட்டோ</h2>
+
+<h3>DRIVER LOGIN</h3>
+
+<p>உங்கள் பதிவு செய்யப்பட்ட மொபைல் எண்ணை உள்ளிடவும்</p>
+
+<input
+  id="mobile"
+  type="tel"
+  inputmode="numeric"
+  maxlength="10"
+  placeholder="10 Digit Mobile Number">
+
+<button id="sendBtn" onclick="sendOTP()">
+  SEND OTP
+</button>
+
+<div id="otpSection">
+
+<input
+  id="otp"
+  type="text"
+  inputmode="numeric"
+  maxlength="6"
+  placeholder="Enter 6 Digit OTP">
+
+<button id="verifyBtn" onclick="verifyOTP()">
+  VERIFY OTP
+</button>
+
+</div>
+
+<p id="message" role="status"></p>
+
+</div>
+
+<script>
+
+let verifiedMobile = "";
+
+function showMessage(text) {
+  document.getElementById("message").textContent = text;
+}
+
+async function sendOTP() {
+
+  const mobile =
+    document.getElementById("mobile").value.trim();
+
+  if (!/^[6-9][0-9]{9}$/.test(mobile)) {
+    showMessage("சரியான 10 இலக்க மொபைல் நம்பர் கொடுக்கவும்");
+    return;
+  }
+
+  if (!window.DriverAuthBridge) {
+    showMessage("Firebase OTP இணைப்பு இன்னும் செய்யப்படவில்லை");
+    return;
+  }
+
+  const button = document.getElementById("sendBtn");
+  button.disabled = true;
+
+  try {
+    await window.DriverAuthBridge.sendOTP("+91" + mobile);
+
+    verifiedMobile = mobile;
+    document.getElementById("mobile").readOnly = true;
+    document.getElementById("otpSection").style.display = "block";
+
+    showMessage("OTP அனுப்பப்பட்டது");
+
+  } catch (error) {
+    showMessage("OTP அனுப்ப முடியவில்லை");
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function verifyOTP() {
+
+  const otp = document.getElementById("otp").value.trim();
+
+  if (!/^[0-9]{6}$/.test(otp)) {
+    showMessage("சரியான OTP கொடுக்கவும்");
+    return;
+  }
+
+  if (!verifiedMobile || !window.DriverAuthBridge) {
+    showMessage("முதலில் OTP பெறவும்");
+    return;
+  }
+
+  const button = document.getElementById("verifyBtn");
+  button.disabled = true;
+
+  try {
+
+    const permitted =
+      await window.DriverAuthBridge.verifyAndAuthorise(
+        "+91" + verifiedMobile,
+        otp
+      );
+
+    if (permitted === true) {
+      showMessage("அனுமதி உறுதிசெய்யப்பட்டது");
+      // Meter திறப்பது பாதுகாப்பான Native இணைப்பில் செய்யப்படும்.
+    } else {
+      showMessage("Admin அனுமதி இல்லை");
+    }
+
+  } catch (error) {
+    showMessage("OTP அல்லது அனுமதி சரிபார்ப்பு தோல்வி");
+  } finally {
+    button.disabled = false;
+  }
+}
+
+</script>
+
+</body>
+</html>
